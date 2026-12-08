@@ -1,0 +1,535 @@
+ ▐▛███▛█   Claude Code v2.1.311
+▝▜██████▀  Opus 5.5 · Claude Enterprise
+ ▝▝   ▝▝   ~/large scale final
+
+
+❯ CSCI 363 – Large Scale Programming                                            
+  Semester Capstone Project                                                     
+  1. Project Overview                                                           
+  For the semester capstone, students will complete ONE of two options:         
+  Option 1: Earn an approved foundational cloud certification.                  
+  Option 2: Design and implement a Howard University Event Registration System. 
+  This document describes Option 2.                                             
+  2. Problem Description                                                        
+  Howard University Student Affairs is seeking a software application to manage 
+  campus events and attendee registrations. The university currently tracks     
+  registrations manually, making it difficult to determine event capacity,      
+  attendee participation, and registration status.                              
+  Your team has been asked to design and implement a Java application that      
+  automates this process. The system should be designed using object-oriented   
+  principles and should be maintainable and extensible.                         
+  3. Domain Concepts                                                            
+  3.1 Event                                                                     
+  An event represents a university-sponsored activity that attendees may        
+  register to attend.                                                           
+  Each event shall contain, at a minimum:                                       
+  Unique event identifier                                                       
+  Event name                                                                    
+  Event description                                                             
+  Event location                                                                
+  Event date and time                                                           
+  Maximum attendee capacity                                                     
+  Current event status                                                          
+  Valid event statuses include OPEN, CLOSED, and CANCELED. The system shall     
+  prevent duplicate event identifiers.                                          
+  3.2 Attendee                                                                  
+  An attendee represents an individual eligible to participate in university    
+  events.                                                                       
+  Each attendee shall contain, at a minimum:                                    
+  Unique attendee identifier                                                    
+  First name                                                                    
+  Last name                                                                     
+  Email address                                                                 
+  The system shall prevent duplicate attendee identifiers.                      
+  3.3 Registration                                                              
+  A registration represents an attendee's participation in a specific event.    
+  Each registration shall associate exactly one attendee with exactly one       
+  event.                                                                        
+  Each registration shall contain, at a minimum:                                
+  Registration identifier                                                       
+  Registration timestamp                                                        
+  Registration status                                                           
+  Valid registration statuses include ACTIVE and CANCELED.                      
+  4. Functional Requirements                                                    
+  The system shall allow authorized users to create new events.                 
+  The system shall allow users to retrieve event information.                   
+  The system shall allow users to modify event information prior to the event   
+  date.                                                                         
+  The system shall allow users to close an event, preventing additional         
+  registrations.                                                                
+  The system shall allow users to cancel an event.                              
+  The system shall allow users to create attendee records.                      
+  The system shall allow users to retrieve attendee information.                
+  The system shall allow an attendee to register for an event when the attendee 
+  exists, the event exists, the event is OPEN, capacity has not been reached,   
+  and the attendee is not already registered.                                   
+  The system shall allow a registration to be canceled.                         
+  The system shall provide a list of attendees registered for a selected event. 
+  The system shall provide a list of events for which a selected attendee is    
+  registered.                                                                   
+  5. Business Rules                                                             
+  No duplicate event identifiers.                                               
+  No duplicate attendee identifiers.                                            
+  No attendee may register more than once for the same event.                   
+  Event capacity shall never be exceeded.                                       
+  Canceled or CLOSED events shall not accept new registrations.                 
+  Canceling a registration shall make capacity available again.                 
+  6. Technical Requirements                                                     
+  Apply object-oriented design principles.                                      
+  Use custom exceptions for invalid operations.                                 
+  Document all classes and all public and private methods with appropriate      
+  JavaDocs.                                                                     
+  Required application functionality shall be demonstrated through JUnit 5 test 
+  cases. A graphical user interface (GUI), command-line interface, menu         
+  system, or driver program is not required and will not receive additional     
+  credit.                                                                       
+  Provide a README describing how to run the application.                       
+  7. Cloud Architecture                                                         
+  Describe how the system could be deployed to a major cloud provider.          
+  Implementation of cloud services is NOT required.                             
+  8. Project Grading Rubric                                                     
+  The programming project will be evaluated using the following criteria.       
+  Category    Weight                                                            
+  Application Functionality    40%                                              
+  JUnit Test Coverage    25%                                                    
+  Object-Oriented Design    15%                                                 
+  Cloud Architecture    15%                                                     
+  Documentation and Submission Quality    5%                                    
+  Total    100%                                                                 
+  8.1 Application Functionality                                                 
+  The application must compile, execute successfully, and implement the         
+  required functionality.                                                       
+  Evaluation includes:                                                          
+  Event creation, retrieval, update, close, and cancellation                    
+  Attendee creation and retrieval                                               
+  Event registration and registration cancellation                              
+  Enforcement of all business rules                                             
+  Event and attendee queries                                                    
+  Appropriate exception handling                                                
+  8.2 JUnit Test Coverage                                                       
+  Students must develop JUnit 5 test cases that verify the correctness of their 
+  application.                                                                  
+  Tests should cover:                                                           
+  All major public methods                                                      
+  Normal execution paths                                                        
+  Exception handling                                                            
+  Boundary and edge cases                                                       
+  Tests should contain meaningful assertions. Merely invoking methods without   
+  verifying expected results is insufficient.                                   
+  8.3 Object-Oriented Design                                                    
+  The design should demonstrate concepts introduced during the course.          
+  Evaluation includes:                                                          
+  Appropriate abstractions                                                      
+  Clear class responsibilities                                                  
+  Appropriate object relationships                                              
+  Encapsulation                                                                 
+  Reasonable decomposition of functionality                                     
+  Maintainable design                                                           
+  Students are not expected to produce an enterprise architecture. The design   
+  should be appropriate for the first course in object-oriented programming.    
+  8.4 Cloud Architecture                                                        
+  Select one major cloud provider (AWS, Microsoft Azure, Google Cloud Platform, 
+  or another instructor-approved provider).                                     
+  This portion of the project is intended to demonstrate a high-level           
+  understanding of how your application could be deployed in the cloud. You are 
+  not expected to become an expert in your selected cloud provider or to        
+  deploy your application.                                                      
+  Prepare a brief architecture document (approximately 2–3 pages) that answers  
+  the following questions:                                                      
+  Which cloud provider did you choose, and why?                                 
+  Where would your Java application be executed? Identify the cloud service you 
+  would use (for example, a virtual machine, application hosting service, or    
+  serverless platform) and explain your choice.                                 
+  Where would your application data be stored and why is that service           
+  appropriate?                                                                  
+  How would users access your application? Briefly describe how a user request  
+  would flow through the major cloud services you selected.                     
+  How would you secure the application and its data? For the cloud services you 
+  selected, briefly discuss relevant security capabilities, including           
+  authentication and authorization, encryption, and protection of credentials   
+  or secrets.                                                                   
+  How would you monitor application health, errors, and logs?                   
+  How would your architecture handle increased demand?                          
+  What would happen if one of your application servers failed?                  
+  Briefly discuss the major factors that would contribute to the monthly        
+  operating cost.                                                               
+  Your grade will be based on the quality of your architectural decisions and   
+  your justification for those decisions, not on selecting any particular cloud 
+  provider or service.                                                          
+  8.5 Documentation and Submission Quality                                      
+  Project Submission and ZIP File                                               
+  The complete software project must be maintained in your existing course      
+  GitHub repository.                                                            
+  All project Java source code must use the following base package:             
+  org.howard.edu.lsp.project                                                    
+  All JUnit 5 test code for the project must use the corresponding project test 
+  package.                                                                      
+  Your repository may contain assignments and other course materials completed  
+  throughout the semester. These files must NOT be included in the final        
+  project ZIP file.                                                             
+  At the root level of your GitHub repository, create a directory named:        
+  project                                                                       
+  The final project deliverables should be located as follows:                  
+  Student GitHub Repository                                                     
+  src/                                                                          
+      org/howard/edu/lsp/                                                       
+          assignment1/                                                          
+          assignment2/                                                          
+          assignment3/                                                          
+          ...                                                                   
+          project/                                                              
+              [student-designed project classes]                                
+              [optional project subpackages]                                    
+  test/                                                                         
+      org/howard/edu/lsp/                                                       
+          [tests from previous assignments]                                     
+          project/                                                              
+              [JUnit 5 project test classes]                                    
+              [optional project test subpackages]                               
+  project/                                                                      
+      LSP_Project.zip                                                           
+      README.md                                                                 
+      CloudArchitecture.pdf                                                     
+  Contents of LSP_Project.zip                                                   
+  LSP_Project.zip must contain only the Java source code and JUnit 5 test code  
+  associated with the semester project.                                         
+  Do not include Assignment #1, Assignment #2, or any other course assignment   
+  in the ZIP file.                                                              
+  The ZIP file must preserve the following structure:                           
+  LSP_Project.zip                                                               
+  src/                                                                          
+      org/howard/edu/lsp/project/                                               
+          [student-designed project classes]                                    
+          [optional project subpackages]                                        
+  test/                                                                         
+      org/howard/edu/lsp/project/                                               
+          [JUnit 5 project test classes]                                        
+          [optional project test subpackages]                                   
+  The purpose of the ZIP file is to provide a self-contained copy of only the   
+  software-development portion of the semester project for evaluation.          
+  Before submitting, verify that:                                               
+  The ZIP file opens successfully.                                              
+  Only project source code and project JUnit tests are included.                
+  The Java package structure has been preserved.                                
+  All files necessary to evaluate the project implementation and JUnit tests    
+  are included.                                                                 
+  The version contained in project/LSP_Project.zip will be considered the       
+  official software submission for grading.                                     
+  The above requirements are subject to change. If a requirement is unclear or  
+  you identify a situation that is not addressed by the requirements, do not    
+  make assumptions or create your own requirements. Ask the instructor for      
+  clarification. Any clarification or requirement change that affects the class 
+  will be communicated to all students.                                         
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+❯ stop                                                                          
+
+⏺ Stopped. So far I've only looked around and downloaded one file. Nothing has
+  been written to your project folder.
+
+  - Checked your setup: /Users/maevainnocent/large scale final is empty and
+    isn't a git repository. You have Java 20 installed, but no Maven or Gradle.
+  - Downloaded the JUnit 5 test runner: It's at /private/tmp/claude-501/-Users-m
+    aevainnocent-large-scale-final/34b72382-5272-4f95-867a-3a8755a8965b/scratchp
+    ad/lib/junit-platform-console-standalone-1.10.2.jar, a temporary folder
+    outside your project, so it doesn't affect anything.
+
+  Planned next steps (not started): build the Event Registration System in
+  org.howard.edu.lsp.project, write the JUnit 5 tests, then the README,
+  CloudArchitecture.pdf and LSP_Project.zip.
+
+  Tell me if you want me to continue, change the approach, or leave it here.
+
+✻ Baked for 44s · done 6:31 PM
+
+※ recap: We're building the Howard Event Registration System for your CSCI 363 capstone, and I paused at your request before writing any project files. Next, once you say go, I'll write the Java classes and JUnit 5 tests. (disable recaps in /config)
+
+❯ Howard University                                                             
+  Fall 2026 Final Exam                                                          
+  CSCI 363: Large Scale Programming                                             
+  12/07/2026                                                                    
+  Open book and notes. Internet and AI are permitted for Questions 1–3 only.    
+  Question 4 must be completed independently without AI or Internet resources.  
+  No collaboration.                                                             
+  Total: 100 points                                                             
+  IMPORTANT — External Resources and Academic Integrity                         
+  All external resources used in completing the examination must be properly    
+  acknowledged. For each question, submit References.md in the designated       
+  documentation package containing:                                             
+  AI tools: Shareable URLs to all AI conversations used, or complete            
+  transcripts if shareable URLs are unavailable.                                
+  Internet resources: Direct URLs to websites, articles, tutorials, code        
+  examples, and other online resources used.                                    
+  Other resources: Appropriate references to textbooks, publications, or other  
+  external materials used.                                                      
+  If no external resources were used, state "No external resources used."       
+  Students are responsible for ensuring all references are accurate and         
+  accessible. Failure to properly acknowledge external sources constitutes      
+  plagiarism.                                                                   
+  A 10-point penalty will be assessed for each question that fails to satisfy   
+  the reference documentation requirements. Penalties are cumulative and will   
+  be deducted from the overall examination score. Documentation of external     
+  resources is a mandatory academic integrity requirement.                      
+  Question 1 — Object-Oriented Design and Refactoring (35 Points)               
+  Background                                                                    
+  Howard University has developed an application that processes tuition         
+  payments using three payment methods: Credit Card, PayPal, and Bank Transfer. 
+  The existing implementation uses conditional statements to determine how a    
+  payment is processed. The university anticipates supporting additional        
+  payment methods in the future and wants a more flexible and maintainable      
+  design.                                                                       
+  Your task is to refactor the existing implementation using an appropriate     
+  object-oriented design pattern discussed in class. You are responsible for    
+  identifying the pattern, implementing it, and justifying your selection.      
+  Given Code — PaymentProcessor.java                                            
+  java                                                                          
+  package org.howard.edu.lsp.finalexam.question1;                               
+                                                                                
+  public class PaymentProcessor {                                               
+                                                                                
+      public String processPayment(String paymentType, double amount) {         
+                                                                                
+          if (paymentType.equalsIgnoreCase("CREDIT")) {                         
+                                                                                
+              return "Credit Card payment: $" + amount;                         
+                                                                                
+          } else if (paymentType.equalsIgnoreCase("PAYPAL")) {                  
+                                                                                
+              return "PayPal payment: $" + amount;                              
+                                                                                
+          } else if (paymentType.equalsIgnoreCase("BANK")) {                    
+                                                                                
+                                                                                
+  ──── (542 lines hidden) ───────────────────────────────────────────────────── 
+  ve responsibilities, and their collaborators. Use the following format for    
+  each CRC card:                                                                
+  Class:                                                                        
+  Responsibilities:                                                             
+  Collaborators:                                                                
+  You are responsible for determining the appropriate classes,                  
+  responsibilities, and collaborations.                                         
+  Part C — Justification of Proposed Design (4 Points)                          
+  Explain why your proposed design is an improvement over the original          
+  implementation. Your explanation must reference your proposed CRC cards and   
+  address the design deficiencies identified in Part A.                         
+  Submission Requirements                                                       
+  Submit evaluation.md (Part A), design.md (Part B), justification.md (Part C), 
+  and References.md to your GitHub repository in the following directory:       
+  src/org/howard/edu/lsp/finalexam/question3/doc/                               
+  No Java implementation, JUnit tests, or UML diagrams are required for this    
+  question.                                                                     
+  Grading Rubric                                                                
+  Component    Points                                                           
+  Design evaluation    8                                                        
+  CRC-based proposed design    8                                                
+  Design justification    4                                                     
+  Total    20                                                                   
+  Question 4 — Personal Reflection (10 Points)                                  
+  IMPORTANT: The use of AI tools and Internet resources is strictly prohibited  
+  for this question. Your response must be entirely your own.                   
+  If AI can write the code, why are you still pursuing a degree in computer     
+  science?                                                                      
+  Base your response on our classroom discussions throughout the semester, your 
+  personal experiences, and your own perspective.                               
+  There is no predetermined correct answer. You will be evaluated on the        
+  thoughtfulness and substance of your personal reflection.                     
+  Submission Requirements                                                       
+  Submit reflection.md and References.md to your GitHub repository in the       
+  following directory:                                                          
+  src/org/howard/edu/lsp/finalexam/question4/doc/                               
+  Include the statement "No AI tools or Internet resources were used in         
+  preparing this response." in References.md.                                   
+  Grading Rubric                                                                
+  Component    Points                                                           
+  Thoughtfulness and substance of personal reflection    10                     
+  Total    10                                                                   
+  Final Examination Point Summary                                               
+  Question    Points                                                            
+  Question 1    35                                                              
+  Question 2    35                                                              
+  Question 3    20                                                              
+  Question 4    10                                                              
+  Total    100                                                                  
+  I made no edits to the exam, so this is the original text. It differs from    
+  the Word file in these ways:                                                  
+  Header and footer: Not carried over, as noted at the top. The header's        
+  "UNCLASSIFIED" appears once per page at the top and bottom.                   
+  Page layout: The page breaks, fonts and spacing from the Word file are gone.  
+  This also covers the "(continued)" split in the Q1 test class, which I kept   
+  only as a label.                                                              
+  Line breaks in code: The Word extraction put a blank line between every code  
+  line. I kept those blank lines as they came out, so you may want to           
+
+⏺ Got it, I'm switching to the final exam. I'll do Questions 1–3. Question 4 has
+  to be your own work without AI, so I won't write anything for it, not even
+  its files. I'll set up the usual course layout in this folder: src/ for the
+  code and docs, and test/ for the JUnit tests in the matching packages.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ All 14 tests pass: 9 for Question 1 and 5 for Question 2. Next I'll write the
+  documentation files.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I've written Questions 1–3 in /Users/maevainnocent/large scale final. The code
+  compiles, and all 14 JUnit 5 tests pass (9 for Question 1, 5 for Question 2).
+  Nothing has been pushed to GitHub.
+
+  Question 1 (Strategy pattern): Each payment method is its own class
+  (CreditCardPayment, PayPalPayment, BankTransferPayment) behind a
+  PaymentStrategy interface.
+  - PaymentProcessor has the three required signatures. processPayment()
+    contains no payment-type if/else; it just hands off to the selected
+    strategy.
+  - I also added registerPaymentType(...), so a new payment method can be added
+    without editing PaymentProcessor. Your answers.md uses this for the Apple
+    Pay / Google Pay part.
+  - Messages, case-insensitivity and both exceptions behave as the exam
+    specifies.
+
+  Question 2 (Factory Method + Singleton):
+  - DocumentGenerator is now abstract and has a createDocument() method.
+    PdfDocumentGenerator, WordDocumentGenerator and TextDocumentGenerator each
+    create their own document type.
+  - DocumentRegistry has a private constructor and a getInstance() method, so
+    only one registry can exist. Every generator counts into it, and the count
+    goes up only after a document is generated successfully.
+  - One difference from the original: you now pick a document type by choosing a
+    generator class, not by passing a string like "PDF". That's what removes
+    the conditional logic, and answers.md explains it.
+
+  Question 3: I wrote evaluation.md (7 design flaws), design.md (17 CRC cards)
+  and justification.md, which matches each fix to a flaw from the evaluation.
+
+  Things you need to do:
+  - References.md for Questions 1–3: Each one has a TODO where the AI
+    conversation link goes. Claude Code doesn't give a shareable URL, so run
+    /export here and attach the transcript. Without it you'd lose 10 points per
+    question.
+  - Question 4: I didn't create reflection.md or its References.md. The exam
+    forbids AI for that question, so the folder and both files need to come from
+    you.
+  - Test location: I put the tests in a separate test/ folder, using the same
+    package names, to match the layout your course project uses. If your repo
+    keeps tests under src/, move both test files there.
+  - Review before submitting: Read through the answers.md files and the Question
+    3 docs so you can stand behind them, and adjust anything that doesn't match
+    how your class described these patterns.
+
+  Files are in /Users/maevainnocent/large scale final:
+  - src/org/howard/edu/lsp/finalexam/question1/ (code; answers and references in
+    doc/)
+  - src/org/howard/edu/lsp/finalexam/question2/ (code; answers and references in
+    doc/)
+  - src/org/howard/edu/lsp/finalexam/question3/doc/
+  - test/org/howard/edu/lsp/finalexam/
+
+✻ Cooked for 4m 1s · done 6:40 PM
+
+※ recap: Your final exam Questions 1–3 are done: the code, answers and design docs are written, and all 14 tests pass. Next, run /export and attach the transcript to each References.md. Question 4 has to be written by you without AI. (disable recaps in /config)
+
+❯ can i get a draft reflection.md                                               
+
+⏺ I can't draft this one. Question 4 bans AI tools, and its References.md has to
+  say "No AI tools or Internet resources were used in preparing this response."
+  If I wrote a draft, even one you then rewrote, that statement would be false,
+  and you'd be the one exposed to an integrity violation. For the same reason I
+  shouldn't outline it, suggest ideas, or edit it afterward.
+
+  What I can do is help you get everything else ready to submit:
+
+  - Export this transcript with /export so the Question 1–3 References.md files
+    have the AI record they need.
+  - Copy the exam files into your course GitHub repo, commit and push, once you
+    tell me where the repo is.
+  - Check that everything compiles and the tests pass in the repo after the
+    copy.
+
+  Once your reflection is done, create
+  src/org/howard/edu/lsp/finalexam/question4/doc/ and add reflection.md plus a
+  References.md with the required statement.
+
+✻ Worked for 6s · done 6:45 PM
+
+❯ make a todo list                                                              
+
+⏺ Here's what's left before you submit:
+
+  Questions 1–3 (AI allowed)
+  - [ ] Run /export in this session to save the Claude Code transcript.
+  - [ ] Replace the TODO line in each of these with the transcript file or a
+    link to it:
+    - [ ] src/org/howard/edu/lsp/finalexam/question1/doc/References.md
+    - [ ] src/org/howard/edu/lsp/finalexam/question2/doc/References.md
+    - [ ] src/org/howard/edu/lsp/finalexam/question3/doc/References.md
+  - [ ] Add any other resources you used yourself (websites, textbook) to those
+    References.md files.
+  - [ ] Read through both answers.md files and the three Question 3 docs. Change
+    anything that doesn't match how your class described these patterns, or
+    that you can't explain yourself.
+  - [ ] Decide where the tests go: keep them in test/ or move them under src/ to
+    match your repo.
+
+  Question 4 (no AI)
+  - [ ] Write src/org/howard/edu/lsp/finalexam/question4/doc/reflection.md
+    yourself.
+  - [ ] Create src/org/howard/edu/lsp/finalexam/question4/doc/References.md
+    containing: "No AI tools or Internet resources were used in preparing this
+    response."
+
+  Submitting
+  - [ ] Copy the finalexam folders into your course GitHub repo.
+  - [ ] Compile and run the tests there to confirm all 14 pass. I can do this
+    step and the copy above if you tell me where the repo is.
+  - [ ] Commit and push.
+  - [ ] Open the repo on GitHub and check that every file is in the right
+    folder.
+
+✻ Cogitated for 5s · done 6:50 PM
+
+❯ /export                                                                       
+  ⎿  Conversation copied to clipboard
+
+※ recap: Your CSCI 363 final: Questions 1–3 are written and all 14 tests pass, and Question 4 is yours to write without AI. Next, run /export and add the transcript to each of the three References.md files. (disable recaps in /config)
+
+❯ what should be included in my reflection paper                                
+
+⏺ I can't help plan the reflection. Suggesting what to include is still AI help
+  on Question 4, and you'd have to sign a statement saying you had none.
+
+  What I can do is repeat what the exam itself asks for, since that's your own
+  material:
+
+  - The question: "If AI can write the code, why are you still pursuing a degree
+    in computer science?"
+  - What to base it on: classroom discussions this semester, your personal
+    experiences, and your own perspective.
+  - How it's graded: thoughtfulness and substance (10 points). There's no single
+    correct answer.
+  - Where it goes: src/org/howard/edu/lsp/finalexam/question4/doc/reflection.md,
+    plus a References.md there with the required no-AI statement.
+
+  If you aren't sure what counts as enough, your instructor is the right person
+  to ask.
+
+  Your /export copied the transcript to your clipboard, not to a file. Paste it
+  into a file such as transcript.md before you copy anything else, then link or
+  attach that file in the three Question 1–3 References.md files.
+
+✻ Worked for 7s · done 7:05 PM
+
+❯ is there a word limit or a page limit?                                        
+
+⏺ No. The exam you pasted gives no word or page limit for the reflection. It
+  only says it's graded on "thoughtfulness and substance" and must be submitted
+  as reflection.md.
+
+  The only length guideline anywhere in your materials is the "approximately 2–3
+  pages" for the capstone's cloud architecture document, and that doesn't apply
+  here. If you want to know what length your instructor expects, ask them.
+
+✻ Worked for 3s · done 7:10 PM
+
+※ recap: You're finishing your CSCI 363 final: Questions 1–3 are written and all 14 tests pass, and the reflection for Question 4 has to be your own work. Next, paste the copied transcript into a file and add it to the three References.md files.
